@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  @apply bg-paper text-ink font-body;
+}
+
+::selection {
+  @apply bg-accent-soft text-accent;
+}
+
+:focus-visible {
+  outline: 2px solid #5b4fe8;
+  outline-offset: 2px;
+}
+
+/* Ledger-card signature element: a priority "tab" on the left edge,
+   evoking an index card / library ledger, in keeping with the study theme. */
+.ledger-card {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.ledger-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65rem;
+  bottom: 0.65rem;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--tab-color, #5b4fe8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
